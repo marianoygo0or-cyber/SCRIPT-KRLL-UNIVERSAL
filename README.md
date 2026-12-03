@@ -1,4 +1,4 @@
---[[ KRLL X V18.02 - BLOCO 1/3 - CORRIGIDO ]]
+--[[ KRLL X V18.02 - BLOCO 1/4 - CORRIGIDO ]]
 
 local P, R, U, T = game:GetService("Players"), game:GetService("RunService"), game:GetService("UserInputService"), game:GetService("TweenService")
 local L = game:GetService("Lighting")
@@ -154,6 +154,7 @@ local dM,sM,oM=false,nil,nil
 Conectar(mb.InputBegan, function(i) if i.UserInputType==Enum.UserInputType.MouseButton1 or i.UserInputType==Enum.UserInputType.Touch then local mouse = i.Position; local mpPos = mp.AbsolutePosition; local mpSize = mp.AbsoluteSize; if mouse.X >= mpPos.X and mouse.X <= mpPos.X + mpSize.X and mouse.Y >= mpPos.Y and mouse.Y <= mpPos.Y + mpSize.Y then return end; dM=true;sM=i.Position;oM=mb.Position end end)
 Conectar(U.InputChanged, function(i) if dM and (i.UserInputType==Enum.UserInputType.MouseMovement or i.UserInputType==Enum.UserInputType.Touch) then local delta=i.Position-sM; local cam=workspace.CurrentCamera; if not cam then return end; local vps=cam.ViewportSize; local scaleX,scaleY=oM.X.Scale,oM.Y.Scale; local absX=(vps.X*scaleX)+oM.X.Offset+delta.X; local absY=(vps.Y*scaleY)+oM.Y.Offset+delta.Y; local sizeX,sizeY=mb.AbsoluteSize.X,mb.AbsoluteSize.Y; if vps.X>sizeX then absX=math.clamp(absX,0,vps.X-sizeX) else absX=0 end; if vps.Y>sizeY then absY=math.clamp(absY,36,vps.Y-sizeY) else absY=36 end; mb.Position=UDim2.new(scaleX,absX-(vps.X*scaleX),scaleY,absY-(vps.Y*scaleY)); savedMbPos=mb.Position end end)
 Conectar(U.InputEnded, function(i) if i.UserInputType==Enum.UserInputType.MouseButton1 or i.UserInputType==Enum.UserInputType.Touch then dM=false end end)
+--[[ KRLL X V18.02 - BLOCO 2/4 - CORRIGIDO ]]
 
 -- PAINEL
 local mf=C("Frame",{Size=UDim2.fromOffset(500,300),Position=UDim2.new(.5,-250,.5,-150),BackgroundColor3=DB,BackgroundTransparency=0.35,Visible=false,ZIndex=10},sg)
@@ -265,7 +266,7 @@ local ajudanteLabel = C("TextLabel",{Size=UDim2.new(1,0,0,20),Position=UDim2.fro
 
 local mapContainer = C("Frame",{Size=UDim2.new(1,-30,0,195),Position=UDim2.fromOffset(15,105),BackgroundColor3=Color3.fromRGB(50,50,50),BackgroundTransparency=0.2,ZIndex=13},p0); C("UICorner",{CornerRadius=UDim.new(0,10)},mapContainer)
 local mapPhotoBox = C("Frame",{Size=UDim2.new(1,-20,0,130),Position=UDim2.fromOffset(10,10),BackgroundTransparency=1,ClipsDescendants=true,ZIndex=14},mapContainer); C("UICorner",{CornerRadius=UDim.new(0,8)},mapPhotoBox)
-local loadingTxt = C("TextLabel",{Size=UDim2.new(1,0,1,0),BackgroundTransparency=1,Text=getT("loadingTxt = C("TextLabel",{Size=UDim2.new(1,0,1,0),BackgroundTransparency=1,Text=getT("loading"),TextColor3=Color3.fromRGB(150,150,150),Font=Enum.Font.GothamBold,TextSize=12,ZIndex=14},mapPhotoBox); table.insert(uiTexts, {obj = loadingTxt, key = "loading", type = "Text"})
+local loadingTxt = C("TextLabel",{Size=UDim2.new(1,0,1,0),BackgroundTransparency=1,Text=getT("loading"),TextColor3=Color3.fromRGB(150,150,150),Font=Enum.Font.GothamBold,TextSize=12,ZIndex=14},mapPhotoBox); table.insert(uiTexts, {obj = loadingTxt, key = "loading", type = "Text"})
 local mapImg = C("ImageLabel",{Size=UDim2.new(1,0,1,0),BackgroundTransparency=1,ScaleType=Enum.ScaleType.Crop,ZIndex=15},mapPhotoBox)
 task.spawn(function()
     if pcallSuccess and gameInfo and gameInfo.IconImageAssetId and gameInfo.IconImageAssetId ~= 0 then mapImg.Image = "rbxthumb://type=Asset&id="..gameInfo.IconImageAssetId.."&w=420&h=420" else mapImg.Image = "rbxthumb://type=GameIcon&id="..gameId.."&w=420&h=420" end
@@ -283,7 +284,7 @@ C("TextLabel",{Size=UDim2.new(1,-8,0,20),Position=UDim2.fromOffset(4,70),Backgro
 local tmpBox=C("Frame",{Size=UDim2.new(1,-115,0,100),Position=UDim2.fromOffset(105,310),BackgroundColor3=Color3.fromRGB(50,50,50),BackgroundTransparency=0.2,ZIndex=13},p0); C("UICorner",{CornerRadius=UDim.new(0,10)},tmpBox)
 local tmpTitle = C("TextLabel",{Size=UDim2.new(1,0,0,20),Position=UDim2.fromOffset(0,15),BackgroundTransparency=1,Text=getT("tempo"),TextColor3=TC,Font=Enum.Font.GothamBlack,TextSize=12,ZIndex=14},tmpBox); table.insert(uiTexts, {obj = tmpTitle, key = "tempo", type = "Text"})
 local tmpDesc = C("TextLabel",{Size=UDim2.new(1,-10,0,40),Position=UDim2.fromOffset(5,40),BackgroundTransparency=1,Text=getT("desc"),TextColor3=W,Font=Enum.Font.GothamBold,TextSize=10,TextWrapped=true,ZIndex=14},tmpBox); table.insert(uiTexts, {obj = tmpDesc, key = "desc", type = "Text"})
---[[ KRLL X V18.02 - BLOCO 2/3 - CORRIGIDO ]]
+--[[ KRLL X V18.02 - BLOCO 3/4 - CORRIGIDO ]]
 
 -- ABA PRINCIPAL
 local p1 = pages[2]
@@ -314,7 +315,6 @@ task.spawn(function()
         if fullbrightAtivo and os.clock() - lastFullbright >= 1.0 then
             lastFullbright = os.clock()
             
-            -- Só atualiza se os valores estiverem diferentes (evita piscar)
             if L.Brightness ~= 2 then L.Brightness = 2 end
             if L.ClockTime ~= 12 then L.ClockTime = 12 end
             if L.FogEnd ~= 100000 then L.FogEnd = 100000 end
@@ -331,7 +331,6 @@ task.spawn(function()
             for _, obj in ipairs(L:GetChildren()) do
                 if obj:IsA("ColorCorrectionEffect") then
                     local name = obj.Name:lower()
-                    -- Filtra mais efeitos do jogo
                     if not (name:find("ui") or name:find("hack") or name:find("computer") or 
                             name:find("button") or name:find("interaction") or name:find("screen") or
                             name:find("monitor") or name:find("display")) then
@@ -376,14 +375,12 @@ Ctg(p1, "noclip", "noclipSub", 220, function(ativo)
             if char then 
                 local hum = char:FindFirstChildOfClass("Humanoid")
                 
-                -- Desativa noclip se estiver deitado/sentado/morto
                 if hum then
                     local state = hum:GetState()
                     if state == Enum.HumanoidStateType.Ragdoll or 
                        state == Enum.HumanoidStateType.Seated or 
                        state == Enum.HumanoidStateType.Dead or
                        state == Enum.HumanoidStateType.Physics then
-                        -- Restaura colisão imediatamente
                         for part, originalValue in pairs(noclipOriginal) do
                             if part and part.Parent then
                                 pcall(function() part.CanCollide = originalValue end)
@@ -393,7 +390,6 @@ Ctg(p1, "noclip", "noclipSub", 220, function(ativo)
                     end
                 end
                 
-                -- Aplica noclip apenas se estiver em pé
                 for _, v in ipairs(char:GetDescendants()) do 
                     if v:IsA("BasePart") then
                         if noclipOriginal[v] == nil then noclipOriginal[v] = v.CanCollide end
@@ -623,7 +619,7 @@ Ctg(p2, "espComp", "espCompSub", 10, function(a) toggleESP("computers", a) end, 
 Ctg(p2, "espPlay", "espPlaySub", 60, function(a) toggleESP("players", a) end, false)
 Ctg(p2, "espSai", "espSaiSub", 110, function(a) toggleESP("exit", a) end, false)
 Ctg(p2, "espCap", "espCapSub", 160, function(a) toggleESP("capsules", a) end, false)
---[[ KRLL X V18.02 - BLOCO 3/3 - CORRIGIDO ]]
+--[[ KRLL X V18.02 - BLOCO 4/4 - CORRIGIDO ]]
 
 -- ABRIR/FECHAR
 local function TUI()
