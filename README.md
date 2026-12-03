@@ -1,4 +1,4 @@
---[[ KRLL X V18.02 - BLOCO 1/3 ]]
+--[[ KRLL X V18.02 - BLOCO 1/3 - CORRIGIDO ]]
 
 local P, R, U, T = game:GetService("Players"), game:GetService("RunService"), game:GetService("UserInputService"), game:GetService("TweenService")
 local L = game:GetService("Lighting")
@@ -62,8 +62,8 @@ local L_UI = {
         fechar_titulo = "FECHAR O K R L L X?", sim = "SIM", nao = "NAO",
         loading = "Carregando...",
         puloInf = "PULO INFINITO", puloInfSub = "Pule quantas vezes quiser no ar",
-        fullbright = "FULLBRIGHT", fullbrightSub = "Ve no escuro",
-        noclip = "NOCLIP", noclipSub = "Atravessa as paredes",
+        fullbright = "FULLBRIGHT", fullbrightSub = "Ve no escuro (otimizado)",
+        noclip = "NOCLIP", noclipSub = "Atravessa paredes (desativa ao deitar)",
         antiLag = "ANTI-LAG", antiLagSub = "Remove fumaca, luzes, etc.",
         espComp = "ESP COMPUTADORES", espCompSub = "Mostra os PCs no mapa",
         espPlay = "ESP PLAYERS", espPlaySub = "Sobreviventes e Besta",
@@ -79,8 +79,8 @@ local L_UI = {
         fechar_titulo = "CLOSE K R L L X?", sim = "YES", nao = "NO",
         loading = "Loading...",
         puloInf = "INFINITE JUMP", puloInfSub = "Jump as many times as you want in the air",
-        fullbright = "FULLBRIGHT", fullbrightSub = "See in the dark",
-        noclip = "NOCLIP", noclipSub = "Walk through walls",
+        fullbright = "FULLBRIGHT", fullbrightSub = "See in the dark (optimized)",
+        noclip = "NOCLIP", noclipSub = "Walk through walls (disables when down)",
         antiLag = "ANTI-LAG", antiLagSub = "Remove smoke, lights, etc.",
         espComp = "COMPUTER ESP", espCompSub = "Shows PCs on the map",
         espPlay = "PLAYER ESP", espPlaySub = "Survivors and Beast",
@@ -189,8 +189,21 @@ for i, key in ipairs(tabNames) do
     tabs[i] = btn
     table.insert(uiTexts, {obj = btn, key = key, type = "Text"})
 end
+
+local pageCanvas = {430, 350, 250}
 local pages = {}
-for i = 1, 3 do pages[i] = C("Frame", {Size = UDim2.new(1,0,1,0), BackgroundTransparency = 1, Visible = (i==1), ZIndex = 12}, ca) end
+for i = 1, 3 do
+    pages[i] = C("ScrollingFrame", {
+        Size = UDim2.new(1,0,1,0),
+        BackgroundTransparency = 1,
+        Visible = (i==1),
+        ZIndex = 12,
+        ScrollBarThickness = 4,
+        ScrollBarImageColor3 = TC,
+        CanvasSize = UDim2.fromOffset(0, pageCanvas[i])
+    }, ca)
+end
+
 local function ChangeTab(index) 
     for i, btn in ipairs(tabs) do 
         local active = (i == index)
@@ -237,30 +250,54 @@ local function getTargetPart(inst)
     return nil
 end
 
--- CRÉDITOS
-local p0 = C("ScrollingFrame",{Size=UDim2.new(1,0,1,0),BackgroundTransparency=1,ZIndex=12,ScrollBarThickness=4,ScrollBarImageColor3=TC,CanvasSize=UDim2.new(0, 0, 0, 430)},pages[1])
-local avBox=C("Frame",{Size=UDim2.fromOffset(80,80),Position=UDim2.fromOffset(15,15),BackgroundColor3=W,ZIndex=13},p0); C("UICorner",{CornerRadius=UDim.new(0,10)},avBox); C("ImageLabel",{Size=UDim2.new(1,-4,1,-4),Position=UDim2.fromOffset(2,2),BackgroundTransparency=1,Image=AI,ZIndex=14},avBox)
-local crdBox=C("Frame",{Size=UDim2.new(1,-115,0,80),Position=UDim2.fromOffset(105,15),BackgroundColor3=Color3.fromRGB(50,50,50),BackgroundTransparency=0.2,ZIndex=13},p0); C("UICorner",{CornerRadius=UDim.new(0,10)},crdBox)
+-- ABA CRÉDITOS
+local p0 = pages[1]
+
+local avBox=C("Frame",{Size=UDim2.fromOffset(80,80),Position=UDim2.fromOffset(15,15),BackgroundColor3=W,ZIndex=13},p0)
+C("UICorner",{CornerRadius=UDim.new(0,10)},avBox)
+C("ImageLabel",{Size=UDim2.new(1,-4,1,-4),Position=UDim2.fromOffset(2,2),BackgroundTransparency=1,Image=AI,ZIndex=14},avBox)
+
+local crdBox=C("Frame",{Size=UDim2.new(1,-115,0,80),Position=UDim2.fromOffset(105,15),BackgroundColor3=Color3.fromRGB(50,50,50),BackgroundTransparency=0.2,ZIndex=13},p0)
+C("UICorner",{CornerRadius=UDim.new(0,10)},crdBox)
 local crdTitle = C("TextLabel",{Size=UDim2.new(1,0,0,20),Position=UDim2.fromOffset(0,8),BackgroundTransparency=1,Text=getT("creditos"),TextColor3=TC,Font=Enum.Font.GothamBlack,TextSize=14,ZIndex=14},crdBox); table.insert(uiTexts, {obj = crdTitle, key = "creditos", type = "Text"})
 local criadorLabel = C("TextLabel",{Size=UDim2.new(1,0,0,20),Position=UDim2.fromOffset(0,32),BackgroundTransparency=1,Text=getT("criador"),TextColor3=W,Font=Enum.Font.GothamBold,TextSize=12,ZIndex=14},crdBox); table.insert(uiTexts, {obj = criadorLabel, key = "criador", type = "Text"})
 local ajudanteLabel = C("TextLabel",{Size=UDim2.new(1,0,0,20),Position=UDim2.fromOffset(0,52),BackgroundTransparency=1,Text=getT("ajudante"),TextColor3=W,Font=Enum.Font.GothamBold,TextSize=12,ZIndex=14},crdBox); table.insert(uiTexts, {obj = ajudanteLabel, key = "ajudante", type = "Text"})
+
 local mapContainer = C("Frame",{Size=UDim2.new(1,-30,0,195),Position=UDim2.fromOffset(15,105),BackgroundColor3=Color3.fromRGB(50,50,50),BackgroundTransparency=0.2,ZIndex=13},p0); C("UICorner",{CornerRadius=UDim.new(0,10)},mapContainer)
 local mapPhotoBox = C("Frame",{Size=UDim2.new(1,-20,0,130),Position=UDim2.fromOffset(10,10),BackgroundTransparency=1,ClipsDescendants=true,ZIndex=14},mapContainer); C("UICorner",{CornerRadius=UDim.new(0,8)},mapPhotoBox)
-local loadingTxt = C("TextLabel",{Size=UDim2.new(1,0,1,0),BackgroundTransparency=1,Text=getT("loading"),TextColor3=Color3.fromRGB(150,150,150),Font=Enum.Font.GothamBold,TextSize=12,ZIndex=14},mapPhotoBox); table.insert(uiTexts, {obj = tmpDesc, key = "desc", type = "Text"})
---[[ KRLL X V18.02 - BLOCO 2/3 ]]
-
--- PRINCIPAL
-local p1 = pages[2]
-local sc1=C("ScrollingFrame",{Size=UDim2.new(1,-10,1,-10),Position=UDim2.fromOffset(5,5),BackgroundTransparency=1,ScrollBarThickness=4,ScrollBarImageColor3=TC,CanvasSize=UDim2.fromOffset(0,350)},p1)
-
-Csl(sc1, "vel", 10, 16, 200, 16, function(v) currentSpeed = v end)
-Csl(sc1, "pulo", 65, 50, 300, 50, function(v) currentJump = v end)
-
+local loadingTxt = C("TextLabel",{Size=UDim2.new(1,0,1,0),BackgroundTransparency=1,Text=getT("loadingTxt = C("TextLabel",{Size=UDim2.new(1,0,1,0),BackgroundTransparency=1,Text=getT("loading"),TextColor3=Color3.fromRGB(150,150,150),Font=Enum.Font.GothamBold,TextSize=12,ZIndex=14},mapPhotoBox); table.insert(uiTexts, {obj = loadingTxt, key = "loading", type = "Text"})
+local mapImg = C("ImageLabel",{Size=UDim2.new(1,0,1,0),BackgroundTransparency=1,ScaleType=Enum.ScaleType.Crop,ZIndex=15},mapPhotoBox)
 task.spawn(function()
-    local tickCount = 0
+    if pcallSuccess and gameInfo and gameInfo.IconImageAssetId and gameInfo.IconImageAssetId ~= 0 then mapImg.Image = "rbxthumb://type=Asset&id="..gameInfo.IconImageAssetId.."&w=420&h=420" else mapImg.Image = "rbxthumb://type=GameIcon&id="..gameId.."&w=420&h=420" end
+    task.wait(1); if loadingTxt and loadingTxt.Parent then loadingTxt:Destroy() end
+end)
+task.delay(4, function() if loadingTxt and loadingTxt.Parent then loadingTxt:Destroy() end end)
+C("TextLabel",{Size=UDim2.new(1,-20,0,25),Position=UDim2.fromOffset(10,145),BackgroundTransparency=1,Text=mapName,TextColor3=W,Font=Enum.Font.GothamBold,TextSize=14,TextXAlignment=Enum.TextXAlignment.Left,ZIndex=14},mapContainer)
+local jogadoresLabel = C("TextLabel",{Size=UDim2.new(1,-20,0,20),Position=UDim2.fromOffset(10,165),BackgroundTransparency=1,Text=#P:GetPlayers().." "..getT("online"),TextColor3=TC,Font=Enum.Font.GothamMedium,TextSize=12,TextXAlignment=Enum.TextXAlignment.Left,ZIndex=14},mapContainer); table.insert(uiTexts, {obj = jogadoresLabel, key = "online", type = "Players"})
+
+local infoB=C("Frame",{Size=UDim2.fromOffset(80,100),Position=UDim2.fromOffset(15,310),BackgroundColor3=Color3.fromRGB(50,50,50),BackgroundTransparency=0.2,ZIndex=13},p0); C("UICorner",{CornerRadius=UDim.new(0,10)},infoB)
+C("TextLabel",{Size=UDim2.new(1,-8,0,20),Position=UDim2.fromOffset(4,8),BackgroundTransparency=1,Text=lp.Name,TextColor3=W,Font=Enum.Font.GothamBold,TextSize=10,TextWrapped=true,ZIndex=14},infoB)
+C("TextLabel",{Size=UDim2.new(1,-8,0,20),Position=UDim2.fromOffset(4,40),BackgroundTransparency=1,Text=mapName,TextColor3=W,Font=Enum.Font.GothamBold,TextSize=10,TextWrapped=true,ZIndex=14},infoB)
+C("TextLabel",{Size=UDim2.new(1,-8,0,20),Position=UDim2.fromOffset(4,70),BackgroundTransparency=1,Text=exName,TextColor3=W,Font=Enum.Font.GothamBold,TextSize=10,TextWrapped=true,ZIndex=14},infoB)
+
+local tmpBox=C("Frame",{Size=UDim2.new(1,-115,0,100),Position=UDim2.fromOffset(105,310),BackgroundColor3=Color3.fromRGB(50,50,50),BackgroundTransparency=0.2,ZIndex=13},p0); C("UICorner",{CornerRadius=UDim.new(0,10)},tmpBox)
+local tmpTitle = C("TextLabel",{Size=UDim2.new(1,0,0,20),Position=UDim2.fromOffset(0,15),BackgroundTransparency=1,Text=getT("tempo"),TextColor3=TC,Font=Enum.Font.GothamBlack,TextSize=12,ZIndex=14},tmpBox); table.insert(uiTexts, {obj = tmpTitle, key = "tempo", type = "Text"})
+local tmpDesc = C("TextLabel",{Size=UDim2.new(1,-10,0,40),Position=UDim2.fromOffset(5,40),BackgroundTransparency=1,Text=getT("desc"),TextColor3=W,Font=Enum.Font.GothamBold,TextSize=10,TextWrapped=true,ZIndex=14},tmpBox); table.insert(uiTexts, {obj = tmpDesc, key = "desc", type = "Text"})
+--[[ KRLL X V18.02 - BLOCO 2/3 - CORRIGIDO ]]
+
+-- ABA PRINCIPAL
+local p1 = pages[2]
+
+Csl(p1, "vel", 10, 16, 200, 16, function(v) currentSpeed = v end)
+Csl(p1, "pulo", 65, 50, 300, 50, function(v) currentJump = v end)
+
+-- LOOP OTIMIZADO (Fullbright corrigido - sem piscar)
+task.spawn(function()
+    local lastFullbright = 0
     while rodando do
         task.wait(0.3)
-        tickCount = tickCount + 1
+        
+        -- Speed/Jump
         local char = lp.Character
         if char then
             local hum = char:FindFirstChildOfClass("Humanoid")
@@ -272,19 +309,36 @@ task.spawn(function()
                 end
             end
         end
-        if fullbrightAtivo and tickCount % 2 == 0 then
-            L.Brightness = 2; L.ClockTime = 12
-            L.Ambient = Color3.fromRGB(200, 200, 200)
-            L.OutdoorAmbient = Color3.fromRGB(200, 200, 200)
-            L.FogEnd = 100000; L.FogStart = 0
-            L.GlobalShadows = false
+        
+        -- Fullbright (a cada 1 segundo, sem piscar)
+        if fullbrightAtivo and os.clock() - lastFullbright >= 1.0 then
+            lastFullbright = os.clock()
+            
+            -- Só atualiza se os valores estiverem diferentes (evita piscar)
+            if L.Brightness ~= 2 then L.Brightness = 2 end
+            if L.ClockTime ~= 12 then L.ClockTime = 12 end
+            if L.FogEnd ~= 100000 then L.FogEnd = 100000 end
+            if L.FogStart ~= 0 then L.FogStart = 0 end
+            if L.GlobalShadows ~= false then L.GlobalShadows = false end
+            
+            local targetAmbient = Color3.fromRGB(200, 200, 200)
+            if L.Ambient ~= targetAmbient then L.Ambient = targetAmbient end
+            if L.OutdoorAmbient ~= targetAmbient then L.OutdoorAmbient = targetAmbient end
+            
             local atm = L:FindFirstChildOfClass("Atmosphere")
-            if atm then atm.Density = 0 end
+            if atm and atm.Density ~= 0 then atm.Density = 0 end
+            
             for _, obj in ipairs(L:GetChildren()) do
                 if obj:IsA("ColorCorrectionEffect") then
                     local name = obj.Name:lower()
-                    if not (name:find("ui") or name:find("hack") or name:find("computer") or name:find("button") or name:find("interaction")) then
-                        obj.Brightness = 0; obj.Contrast = 0; obj.TintColor = Color3.new(1, 1, 1)
+                    -- Filtra mais efeitos do jogo
+                    if not (name:find("ui") or name:find("hack") or name:find("computer") or 
+                            name:find("button") or name:find("interaction") or name:find("screen") or
+                            name:find("monitor") or name:find("display")) then
+                        if obj.Brightness ~= 0 then obj.Brightness = 0 end
+                        if obj.Contrast ~= 0 then obj.Contrast = 0 end
+                        local white = Color3.new(1, 1, 1)
+                        if obj.TintColor ~= white then obj.TintColor = white end
                     end
                 end
             end
@@ -292,7 +346,7 @@ task.spawn(function()
     end
 end)
 
-Ctg(sc1, "puloInf", "puloInfSub", 120, function(ativo) puloInfinitoAtivo = ativo end, false)
+Ctg(p1, "puloInf", "puloInfSub", 120, function(ativo) puloInfinitoAtivo = ativo end, false)
 Conectar(U.JumpRequest, function()
     if not puloInfinitoAtivo then return end
     local char = lp.Character
@@ -301,7 +355,7 @@ Conectar(U.JumpRequest, function()
     if hum and hum.Health > 0 then hum:ChangeState(Enum.HumanoidStateType.Jumping) end
 end)
 
-Ctg(sc1, "fullbright", "fullbrightSub", 170, function(ativo)
+Ctg(p1, "fullbright", "fullbrightSub", 170, function(ativo)
     fullbrightAtivo = ativo
     if ativo and not fullbrightOrigSalvo then
         lightingOrig = {Brightness = L.Brightness, ClockTime = L.ClockTime, Ambient = L.Ambient, OutdoorAmbient = L.OutdoorAmbient, FogEnd = L.FogEnd, FogStart = L.FogStart, GlobalShadows = L.GlobalShadows}
@@ -312,13 +366,34 @@ Ctg(sc1, "fullbright", "fullbrightSub", 170, function(ativo)
     end
 end, false)
 
-Ctg(sc1, "noclip", "noclipSub", 220, function(ativo)
+-- NOCLIP INTELIGENTE (desativa durante Ragdoll/interação)
+Ctg(p1, "noclip", "noclipSub", 220, function(ativo)
     if noclipConn then pcall(function() noclipConn:Disconnect() end); noclipConn = nil end
     if ativo then
         noclipOriginal = {}
         noclipConn = R.Stepped:Connect(function()
             local char = lp.Character
             if char then 
+                local hum = char:FindFirstChildOfClass("Humanoid")
+                
+                -- Desativa noclip se estiver deitado/sentado/morto
+                if hum then
+                    local state = hum:GetState()
+                    if state == Enum.HumanoidStateType.Ragdoll or 
+                       state == Enum.HumanoidStateType.Seated or 
+                       state == Enum.HumanoidStateType.Dead or
+                       state == Enum.HumanoidStateType.Physics then
+                        -- Restaura colisão imediatamente
+                        for part, originalValue in pairs(noclipOriginal) do
+                            if part and part.Parent then
+                                pcall(function() part.CanCollide = originalValue end)
+                            end
+                        end
+                        return
+                    end
+                end
+                
+                -- Aplica noclip apenas se estiver em pé
                 for _, v in ipairs(char:GetDescendants()) do 
                     if v:IsA("BasePart") then
                         if noclipOriginal[v] == nil then noclipOriginal[v] = v.CanCollide end
@@ -336,7 +411,7 @@ Ctg(sc1, "noclip", "noclipSub", 220, function(ativo)
     end
 end, false)
 
-Ctg(sc1, "antiLag", "antiLagSub", 270, function(ativo)
+Ctg(p1, "antiLag", "antiLagSub", 270, function(ativo)
     antiLagAtivo = ativo
     if ativo then
         for _, obj in ipairs(workspace:GetDescendants()) do
@@ -357,9 +432,8 @@ Ctg(sc1, "antiLag", "antiLagSub", 270, function(ativo)
     end
 end, false)
 
--- ESP
-local espPage = pages[3]
-local espSc = C("ScrollingFrame",{Size=UDim2.new(1,-10,1,-10),Position=UDim2.fromOffset(5,5),BackgroundTransparency=1,ScrollBarThickness=4,ScrollBarImageColor3=TC,CanvasSize=UDim2.fromOffset(0,250)},espPage)
+-- ABA ESP
+local p2 = pages[3]
 
 local espConfig = { computers = false, players = false, exit = false, capsules = false }
 local espAtivos = {} 
@@ -545,11 +619,11 @@ local function toggleESP(tipo, ativo)
     end
 end
 
-Ctg(espSc, "espComp", "espCompSub", 10, function(a) toggleESP("computers", a) end, false)
-Ctg(espSc, "espPlay", "espPlaySub", 60, function(a) toggleESP("players", a) end, false)
-Ctg(espSc, "espSai", "espSaiSub", 110, function(a) toggleESP("exit", a) end, false)
-Ctg(espSc, "espCap", "espCapSub", 160, function(a) toggleESP("capsules", a) end, false)
---[[ KRLL X V18.02 - BLOCO 3/3 ]]
+Ctg(p2, "espComp", "espCompSub", 10, function(a) toggleESP("computers", a) end, false)
+Ctg(p2, "espPlay", "espPlaySub", 60, function(a) toggleESP("players", a) end, false)
+Ctg(p2, "espSai", "espSaiSub", 110, function(a) toggleESP("exit", a) end, false)
+Ctg(p2, "espCap", "espCapSub", 160, function(a) toggleESP("capsules", a) end, false)
+--[[ KRLL X V18.02 - BLOCO 3/3 - CORRIGIDO ]]
 
 -- ABRIR/FECHAR
 local function TUI()
